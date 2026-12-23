@@ -434,7 +434,7 @@ suite('pairing (SPEC §4.17, PROTOCOL §2)', () => {
     const res = pairing.redeem({ code: fresh.code, name: "Manu's iPhone", platform: 'ios' }, '192.168.1.23');
     expect(res.token).toHaveLength(43);
     expect(res.device).toMatchObject({ name: "Manu's iPhone", platform: 'ios', last_ip: '192.168.1.23', current: true, last_seen_at: null });
-    expect(res.server).toMatchObject({ server_id: ctx.config.serverId, name: 'Maeve', protocol: 1, version: '0.1.0', tls_spki_sha256: ctx.config.tlsSpkiHash });
+    expect(res.server).toMatchObject({ server_id: ctx.config.serverId, name: 'Maeve', protocol: 1, version: '0.1.1', tls_spki_sha256: ctx.config.tlsSpkiHash });
     expect(of(frames, 'device.paired').length).toBe(1);
     expect(() => pairing.redeem({ code: fresh.code, name: 'again', platform: 'ios' }, null)).toThrow(expect.objectContaining({ code: 'gone' }));
     expect(ctx.db.query<{ token_hash: string }, []>('SELECT token_hash FROM devices').get()!.token_hash).not.toContain(res.token);

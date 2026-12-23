@@ -11,7 +11,7 @@ describe('test/helpers.ts (child server on a random port)', () => {
     const res = await fetch(`${s.baseUrl}/health`, { tls: { rejectUnauthorized: false } } as RequestInit);
     expect(res.status).toBe(200);
     const body = (await res.json()) as Record<string, unknown>;
-    expect(body).toMatchObject({ ok: true, name: 'Maeve', protocol: 1, version: '0.1.0', pairing_open: false });
+    expect(body).toMatchObject({ ok: true, name: 'Maeve', protocol: 1, version: '0.1.1', pairing_open: false });
     expect(typeof body.server_id).toBe('string');
     expect(typeof body.tls_spki_sha256).toBe('string');
     expect(s.baseUrl.startsWith('https://')).toBe(true);

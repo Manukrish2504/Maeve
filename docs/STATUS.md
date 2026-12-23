@@ -1,6 +1,6 @@
 # Status
 
-What has been tested, what has not, and what is missing in version 0.1.0 (December 2026). How each feature works is in the [guide](GUIDE.md).
+What has been tested, what has not, and what is missing in version 0.1.1 (December 2026). How each feature works is in the [guide](GUIDE.md).
 
 ## Tested for this release
 

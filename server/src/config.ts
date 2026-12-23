@@ -14,7 +14,7 @@ export const HOME = homedir();
 export const MAEVE_HOME = resolve(process.env.MAEVE_HOME ?? join(HOME, 'Maeve'));
 /** The server checkout (`config.settings.serverPath`; a protected path, SPEC §6.6). */
 export const SERVER_PATH = resolve(import.meta.dir, '..');
-export const VERSION = '0.1.0';
+export const VERSION = '0.1.1';
 export const PROTOCOL_VERSION = 1 as const;
 /** `scutil --get LocalHostName` analogue without a child process: the Mac's hostname minus `.local`. */
 export const LOCAL_HOSTNAME = hostname().replace(/\.local$/i, '');

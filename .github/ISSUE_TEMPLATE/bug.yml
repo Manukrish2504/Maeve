@@ -15,7 +15,7 @@ body:
     validations: { required: true }
   - type: input
     id: versions
-    attributes: { label: Maeve, macOS and iOS versions, placeholder: "Maeve 0.1.0, macOS 27.0" }
+    attributes: { label: Maeve, macOS and iOS versions, placeholder: "Maeve 0.1.1, macOS 27.0" }
     validations: { required: true }
   - type: textarea
     id: log
