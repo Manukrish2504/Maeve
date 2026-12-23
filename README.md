@@ -1,7 +1,3 @@
-
-
-https://github.com/user-attachments/assets/2f9143bd-8386-4a8a-90a8-403c8e82d997
-
 <p align="center">
   <img src="brand/maeve-logo.png" width="380" alt="Maeve">
 </p>
@@ -37,7 +33,7 @@ https://github.com/user-attachments/assets/2f9143bd-8386-4a8a-90a8-403c8e82d997
   <img src="https://img.shields.io/badge/MCP-connectors-6E56CF?style=flat-square" alt="MCP connectors">
 </p>
 
-https://github.com/user-attachments/assets/9c857531-342e-41df-a4c4-d28b4478815c
+https://github.com/user-attachments/assets/2f9143bd-8386-4a8a-90a8-403c8e82d997
 
 ## At a glance
 
