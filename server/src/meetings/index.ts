@@ -82,7 +82,7 @@ const ANSWER_SCHEMA = {
 const REPLY_SCHEMA = { type: 'object', additionalProperties: false, required: ['reply'], properties: { reply: { type: 'string' } } };
 
 const csv = (rows: string[][]): string => rows.map((r) => r.map((c) => (/[",\n]/.test(c) ? `"${c.replace(/"/g, '""')}"` : c)).join(',')).join('\n');
-const mdTable = (rows: string[][]): string => (rows.length ? [rows[0]!, rows[0]!.map(() => '---'), ...rows.slice(1)].map((r) => `| ${r.map((c) => c.replace(/\|/g, '\\|')).join(' | ')} |`).join('\n') : '');
+const mdTable = (rows: string[][]): string => (rows.length ? [rows[0]!, rows[0]!.map(() => '---'), ...rows.slice(1)].map((r) => `| ${r.map((c) => c.replace(/[\\|]/g, '\\$&')).join(' | ')} |`).join('\n') : '');
 const newDoc = (kind: Doc['kind'] = 'doc'): Doc => {
   const at = Date.now();
   return { id: randomUUID().slice(0, 8), token: randomBytes(16).toString('base64url'), kind, title: 'Untitled', markdown: '', rows: [], board: { nodes: [], edges: [], elements: null }, createdAt: at, updatedAt: at };

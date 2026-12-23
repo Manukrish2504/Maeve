@@ -13,7 +13,7 @@ const ROLE_BUTTON = (root, name) => root.getByRole('button', { name }).or(root.g
 const PLATFORMS = [
   {
     kind: 'meet',
-    match: /meet\.google\.com/,
+    host: /^meet\.google\.com$/,
     url: (u) => u,
     captions: 'div[role="region"][tabindex="0"]',
     chatLog: 'div[aria-live="polite"].Ge9Kpc',
@@ -45,7 +45,7 @@ const PLATFORMS = [
   },
   {
     kind: 'teams',
-    match: /teams\.(microsoft|live)\.com/,
+    host: /^teams\.(microsoft|live)\.com$/,
     url: (u) => u,
     // Launcher page: "Join meeting from this browser" (Teams free), "Continue on this browser" (work accounts).
     preJoin: [/join (meeting )?(on|from|in) (this|the) (browser|web)|continue on this browser|join on the web instead/i],
@@ -72,7 +72,7 @@ const PLATFORMS = [
   },
   {
     kind: 'zoom',
-    match: /zoom\.(us|com)/,
+    host: /^([a-z0-9-]+\.)*zoom\.(us|com)$/,
     // Skip the invite page: it pops Chrome's native "Open Zoom?" dialog when the app is installed, which blocks clicks.
     // These are the params its "Join from browser" button uses; the browser client then loads in an iframe.
     url: (u) => {
@@ -328,9 +328,12 @@ const EMPTY_MS = 2 * 60e3; // ...or this long if nobody else ever showed up (own
  * Joins a meeting. Events: onStatus('live' | 'ended' | 'failed', detail), onCaption(speaker, text), onChat(name, text).
  * Returns { chat(text), tile({caption, state}), leave() }.
  */
-export function startBot(meetingUrl, { name, chromePath, onStatus, onCaption, onChat }) {
-  const p = PLATFORMS.find((x) => x.match.test(meetingUrl));
+export function startBot(meetingUrl, opts) {
+  // The host itself must match: this browser profile can hold the owner's Google login, so a link that only mentions one must not open.
+  const link = URL.canParse(meetingUrl) ? new URL(meetingUrl) : null;
+  const p = link?.protocol === 'https:' ? PLATFORMS.find((x) => x.host.test(link.hostname)) : undefined;
   if (!p) throw new Error('Unsupported link: use a Google Meet, Microsoft Teams or Zoom URL');
+  const { name, chromePath, onStatus, onCaption, onChat } = opts;
   let page, ended = false;
   const root = () => (p.frame ? page.frameLocator(p.frame) : page);
   const frame = async () => (p.frame ? (await page.$(p.frame))?.contentFrame() : page.mainFrame());

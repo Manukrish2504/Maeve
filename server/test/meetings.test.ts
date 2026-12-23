@@ -1,6 +1,6 @@
 // test/meetings.test.ts — the caption → transcript logic and wake word of the meeting bot, and the /api/meetings + /meetings routes.
 import { afterAll, beforeAll, expect, test } from 'bun:test';
-import { captionStream, wakeWord } from '../src/meetings/bot.ts';
+import { captionStream, startBot, wakeWord } from '../src/meetings/bot.ts';
 import { mkdtempSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
@@ -68,4 +68,11 @@ test('routes: the API needs the bearer, the dashboard and share links do not', a
   expect((await srv.http('POST', '/api/meetings/ask', { question: ' ' })).status).toBe(400);
   expect((await srv.http('GET', '/api/meetings/nope')).status).toBe(404);
   expect((await srv.http('GET', '/api/meetings')).json).toEqual([]); // the refused links left nothing behind
+});
+
+test('only real Meet, Teams and Zoom hosts over https are joined, not links that merely mention one', () => {
+  // the getter stops startBot right after the link check, before any browser opens
+  const join = (url: string) => () => startBot(url, { get name(): string { throw new Error('accepted'); } } as any);
+  for (const url of ['https://meet.google.com/abc-defg-hij', 'https://teams.microsoft.com/l/meetup-join/1', 'https://teams.live.com/meet/1', 'https://zoom.us/j/123456789', 'https://us02web.zoom.us/j/123456789?pwd=x', 'https://app.zoom.com/wc/123456789']) expect(join(url)).toThrow('accepted');
+  for (const url of ['https://evil.example/?meet.google.com', 'https://meet.google.com.evil.example/a', 'https://meet.google.com@evil.example/', 'https://notzoom.us/j/123456789', 'https://evil.example/zoom.us/j/123456789', 'http://meet.google.com/abc-defg-hij', 'not a link']) expect(join(url)).toThrow('Unsupported link');
 });
