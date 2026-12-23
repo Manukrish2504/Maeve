@@ -1,0 +1,79 @@
+[
+  {
+    "id": "notion",
+    "name": "Notion",
+    "type": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@notionhq/notion-mcp-server"
+    ],
+    "secret_names": [
+      "NOTION_TOKEN"
+    ],
+    "docs_url": "https://github.com/makenotion/notion-mcp-server",
+    "env_template": {}
+  },
+  {
+    "id": "github",
+    "name": "GitHub",
+    "type": "http",
+    "url": "https://api.githubcopilot.com/mcp/",
+    "headers": {
+      "Authorization": "GITHUB_PERSONAL_ACCESS_TOKEN"
+    },
+    "secret_names": [
+      "GITHUB_PERSONAL_ACCESS_TOKEN"
+    ],
+    "docs_url": "https://github.com/github/github-mcp-server",
+    "env_template": {}
+  },
+  {
+    "id": "linear",
+    "name": "Linear",
+    "type": "http",
+    "url": "https://mcp.linear.app/mcp",
+    "secret_names": [],
+    "docs_url": "https://linear.app/docs/mcp",
+    "env_template": {}
+  },
+  {
+    "id": "stripe",
+    "name": "Stripe",
+    "type": "http",
+    "url": "https://mcp.stripe.com",
+    "headers": {
+      "Authorization": "STRIPE_SECRET_KEY"
+    },
+    "secret_names": [
+      "STRIPE_SECRET_KEY"
+    ],
+    "docs_url": "https://docs.stripe.com/mcp",
+    "env_template": {}
+  },
+  {
+    "id": "shopify",
+    "name": "Shopify",
+    "type": "http",
+    "url": "https://your-store.myshopify.com/api/mcp",
+    "args": [],
+    "secret_names": [],
+    "docs_url": "https://shopify.dev/docs/apps/build/storefront-mcp",
+    "env_template": {}
+  },
+  {
+    "id": "filesystem",
+    "name": "Filesystem",
+    "type": "stdio",
+    "command": "npx",
+    "args": [
+      "-y",
+      "@modelcontextprotocol/server-filesystem",
+      "~/Maeve/artifacts",
+      "~/Maeve/tools"
+    ],
+    "secret_names": [],
+    "docs_url": "https://github.com/modelcontextprotocol/servers/tree/main/src/filesystem",
+    "env_template": {}
+  }
+]

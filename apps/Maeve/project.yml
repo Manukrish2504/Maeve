@@ -1,0 +1,95 @@
+# XcodeGen spec (ARCH L12). Two targets share ONE SwiftUI source tree; build with scripts/build-apps.sh.
+# Settings proven by docs/research/apple-scratch-project: Swift 6 language mode, strict concurrency, MainActor default isolation.
+name: Maeve
+options:
+  bundleIdPrefix: com.manushresth.maeve
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    MARKETING_VERSION: "1.0"
+    CURRENT_PROJECT_VERSION: "2"
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""
+    ENABLE_PREVIEWS: YES
+    GENERATE_INFOPLIST_FILE: NO
+targetTemplates:
+  MaeveApp:
+    type: application
+    sources:
+      - path: Sources
+      - path: Resources/Assets.xcassets
+      - path: Resources/connector-presets.json   # Add connector presets (SPEC §4.16b, PROTOCOL §3.12)
+      - path: Resources/Mascot            # folder reference → Maeve.app/…/Mascot/{manifest.json, <state>.mov|.webm|.png} (SPEC §10)
+        type: folder
+        buildPhase: resources
+    settings:
+      base:
+        PRODUCT_NAME: Maeve
+targets:
+  Maeve-macOS:
+    templates: [MaeveApp]
+    platform: macOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.manushresth.maeve.mac
+        ENABLE_APP_SANDBOX: NO            # reads ~/Maeve/config.json, starts the server, opens Maeve's browser (APPLE §2)
+        ENABLE_HARDENED_RUNTIME: YES
+        CODE_SIGN_ENTITLEMENTS: Resources/Maeve-macOS.entitlements
+        COMBINE_HIDPI_IMAGES: YES
+    info:
+      path: Resources/Info-macOS.plist
+      properties:
+        CFBundleDisplayName: Maeve
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        LSApplicationCategoryType: public.app-category.productivity
+        LSUIElement: false
+        NSPrincipalClass: NSApplication
+        NSMicrophoneUsageDescription: Maeve listens when you tap the mic to talk to her.
+        NSCameraUsageDescription: With the camera on in Maeve Control, Maeve sees what you hold up when you send her a message.
+        NSSpeechRecognitionUsageDescription: Maeve turns your voice into text on-device.
+        NSUserNotificationsUsageDescription: Maeve notifies you when something needs you.
+        NSLocalNetworkUsageDescription: Maeve talks to Maeve Core on your Mac.
+        NSCalendarsFullAccessUsageDescription: Maeve reads your upcoming events to remind you before meetings and to put today's events in your morning brief. She never changes your calendar this way.
+        NSAppleEventsUsageDescription: Maeve opens her browser and reveals files for you, and reads the address of the page in your browser's front window so she knows what you are working on.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+  Maeve-iOS:
+    templates: [MaeveApp]
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.manushresth.maeve.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+        CODE_SIGN_ENTITLEMENTS: Resources/Maeve-iOS.entitlements   # Push Notifications (aps-environment), SPEC §4.13
+    info:
+      path: Resources/Info-iOS.plist
+      properties:
+        CFBundleDisplayName: Maeve
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)   # bump in settings.base before each TestFlight upload
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        NSMicrophoneUsageDescription: Maeve listens when you tap the mic to talk to her.
+        NSSpeechRecognitionUsageDescription: Maeve turns your voice into text on-device.
+        NSLocalNetworkUsageDescription: Maeve finds Maeve Core on your Mac over your local network.
+        NSFaceIDUsageDescription: Maeve asks for Face ID before it shows a saved password or card.
+        NSBonjourServices: [_maeve._tcp]
+        # SPEC §4.17 away from home: Maeve Core's self-signed cert must load over Tailscale (100.x IP, *.ts.net), where
+        # NSAllowsLocalNetworking does not apply ("ATS failed system trust"); IPs can't be exception domains and NSAllowsArbitraryLoads
+        # is ignored while NSAllowsLocalNetworking is present. Every Maeve Core connection is still SPKI-pinned (ServerTrust).
+        NSAppTransportSecurity:
+          NSAllowsArbitraryLoads: true
+        ITSAppUsesNonExemptEncryption: false

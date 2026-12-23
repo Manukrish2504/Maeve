@@ -1,0 +1,31 @@
+{
+  "name": "maeve-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "start": "bun run src/index.ts",
+    "dev": "bun --watch run src/index.ts",
+    "typecheck": "bunx tsc --noEmit"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.3.310",
+    "@playwright/mcp": "0.0.83",
+    "exceljs": "^4.4.0",
+    "marked": "^18.1.1",
+    "playwright-core": "1.64.0-alpha-1790635538000",
+    "qrcode": "^1.5.4",
+    "zod": "^4.0.0"
+  },
+  "overrides": {
+    "@hono/node-server": "^2.1.13",
+    "cross-spawn": "^7.1.2",
+    "hono": "^4.13.16",
+    "unzipper": "^0.12.5"
+  },
+  "devDependencies": {
+    "@types/bun": "1.4.4",
+    "@types/qrcode": "^1.5.6",
+    "typescript": "^5.6.0"
+  }
+}

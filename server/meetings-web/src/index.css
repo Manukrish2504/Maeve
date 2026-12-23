@@ -1,0 +1,149 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:is(.dark *));
+
+/* Maeve palette (apps/Maeve/Sources/Theme/Tokens.swift): white surfaces, near-black ink, brand blue accent. The accent's
+   variable is named --clay. */
+:root {
+  --background: #ffffff;
+  --foreground: #111113;
+  --card: #ffffff;
+  --card-foreground: #111113;
+  --muted: #f6f6f7;
+  --muted-foreground: #6b6b70;
+  --border: #e9e9eb;
+  --input: #e9e9eb;
+  --primary: #006bfd;
+  --primary-foreground: #ffffff;
+  --secondary: #efeff1;
+  --secondary-foreground: #111113;
+  --accent: #efeff1;
+  --accent-foreground: #111113;
+  --destructive: #c2334d;
+  --destructive-foreground: #ffffff;
+  --ring: #006bfd;
+  --clay: #006bfd;
+  --clay-soft: #dce9ff;
+  --radius: 0.75rem;
+}
+.dark {
+  --background: #161618;
+  --foreground: #f2f2f4;
+  --card: #232325;
+  --card-foreground: #f2f2f4;
+  --muted: #1c1c1e;
+  --muted-foreground: #a1a1a6;
+  --border: #2c2c2f;
+  --input: #2c2c2f;
+  --primary: #3d8bff;
+  --primary-foreground: #ffffff;
+  --secondary: #2c2c2f;
+  --secondary-foreground: #f2f2f4;
+  --accent: #2c2c2f;
+  --accent-foreground: #f2f2f4;
+  --destructive: #ff6b81;
+  --ring: #3d8bff;
+  --clay: #3d8bff;
+  --clay-soft: #22406e;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+  --color-card-foreground: var(--card-foreground);
+  --color-muted: var(--muted);
+  --color-muted-foreground: var(--muted-foreground);
+  --color-border: var(--border);
+  --color-input: var(--input);
+  --color-primary: var(--primary);
+  --color-primary-foreground: var(--primary-foreground);
+  --color-secondary: var(--secondary);
+  --color-secondary-foreground: var(--secondary-foreground);
+  --color-accent: var(--accent);
+  --color-accent-foreground: var(--accent-foreground);
+  --color-destructive: var(--destructive);
+  --color-destructive-foreground: var(--destructive-foreground);
+  --color-ring: var(--ring);
+  --color-ring-offset-background: var(--background);
+  --color-clay: var(--clay);
+  --color-clay-soft: var(--clay-soft);
+  --font-sans: -apple-system, ui-sans-serif, system-ui, sans-serif;
+  --font-serif: -apple-system, ui-sans-serif, system-ui, sans-serif; /* headings: the app has no serif */
+  --font-mono: ui-monospace, "SF Mono", Menlo, monospace;
+}
+
+/* chatcn's transcript and thread follow the same palette (beats its injected :root/.dark rules). */
+:root:root {
+  --chatcn-bg: var(--background);
+  --chatcn-card: var(--card);
+  --chatcn-surface: var(--card);
+  --chatcn-fg: var(--foreground);
+  --chatcn-fg-muted: color-mix(in oklab, var(--foreground) 82%, var(--muted-foreground));
+  --chatcn-fg-subtle: var(--muted-foreground);
+  --chatcn-fg-faint: color-mix(in oklab, var(--muted-foreground) 70%, var(--background));
+  --chatcn-fill: var(--muted);
+  --chatcn-fill-hover: var(--accent);
+  --chatcn-fill-active: var(--border);
+  --chatcn-border: var(--border);
+  --chatcn-border-strong: var(--muted-foreground);
+  --chatcn-accent: var(--clay);
+}
+
+@layer base {
+  * { border-color: var(--border); }
+  html, body, #root { height: 100%; }
+  body { background: var(--background); color: var(--foreground); font-family: var(--font-sans); -webkit-font-smoothing: antialiased; }
+  ::selection { background: var(--clay-soft); }
+}
+
+@keyframes chatcn-caret-blink { 50% { opacity: 0; } }
+@keyframes live-pulse { 0%, 100% { opacity: 1; } 50% { opacity: .35; } }
+
+/* Rendered markdown (docs, Maeve's answers). */
+.prose-claude { line-height: 1.65; overflow-wrap: anywhere; }
+.prose-claude > * + * { margin-top: .75em; }
+.prose-claude h1, .prose-claude h2, .prose-claude h3 { font-family: var(--font-serif); font-weight: 500; line-height: 1.25; margin-top: 1.2em; }
+.prose-claude h1 { font-size: 1.6em; } .prose-claude h2 { font-size: 1.3em; } .prose-claude h3 { font-size: 1.1em; }
+.prose-claude > :first-child { margin-top: 0; }
+.prose-claude ul { list-style: disc; padding-left: 1.4em; } .prose-claude ol { list-style: decimal; padding-left: 1.4em; }
+.prose-claude li + li { margin-top: .25em; }
+.prose-claude a { color: var(--clay); text-decoration: underline; text-underline-offset: 2px; }
+.prose-claude code { font-family: var(--font-mono); font-size: .88em; background: var(--muted); padding: .1em .35em; border-radius: 6px; }
+.prose-claude pre { background: var(--muted); padding: .9em 1em; border-radius: 10px; overflow-x: auto; }
+.prose-claude pre code { background: none; padding: 0; }
+.prose-claude blockquote { border-left: 3px solid var(--border); padding-left: 1em; color: var(--muted-foreground); }
+.prose-claude table { border-collapse: collapse; width: 100%; font-size: .92em; }
+.prose-claude th, .prose-claude td { border: 1px solid var(--border); padding: .4em .6em; text-align: left; }
+.prose-claude th { background: var(--muted); font-weight: 600; }
+.prose-claude hr { border: 0; border-top: 1px solid var(--border); }
+.prose-claude input[type=checkbox] { accent-color: var(--clay); margin-right: .4em; }
+@keyframes shimmer { from { background-position: 100% 0; } to { background-position: -100% 0; } }
+
+/* Liquid glass, matching the app: still shades of blue behind, frosted translucent panels in front. */
+html { background: linear-gradient(135deg, #bdd9ff 0%, #e6f0ff 30%, #ffffff 50%, #dbeaff 72%, #bdd9ff 100%) fixed; }
+html.dark, .dark html { background: linear-gradient(135deg, #0a2966 0%, #0f1f47 30%, #161618 50%, #0f1f47 72%, #0a2966 100%) fixed; }
+:root:root {
+  --background: rgb(255 255 255 / 0.42);
+  --card: rgb(255 255 255 / 0.55);
+  --muted: rgb(20 80 200 / 0.06);
+  --secondary: rgb(20 80 200 / 0.09);
+  --accent: rgb(20 80 200 / 0.09);
+  --border: rgb(20 60 140 / 0.14);
+  --input: rgb(20 60 140 / 0.18);
+}
+.dark:root, :root .dark {
+  --background: rgb(22 22 24 / 0.42);
+  --card: rgb(60 70 100 / 0.32);
+  --muted: rgb(255 255 255 / 0.06);
+  --secondary: rgb(255 255 255 / 0.1);
+  --accent: rgb(255 255 255 / 0.1);
+  --border: rgb(255 255 255 / 0.13);
+  --input: rgb(255 255 255 / 0.16);
+}
+body { background: transparent; }
+.bg-card, .bg-background, .bg-background\/90 {
+  -webkit-backdrop-filter: blur(22px) saturate(1.6); backdrop-filter: blur(22px) saturate(1.6);
+}
+.bg-card { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.45), 0 8px 24px rgb(20 60 140 / 0.08); }
+.dark .bg-card { box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.12), 0 8px 24px rgb(0 0 0 / 0.25); }

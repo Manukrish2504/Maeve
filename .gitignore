@@ -1,0 +1,26 @@
+.env
+*.env
+.env.*
+node_modules/
+apps/Maeve/Maeve.xcodeproj/xcuserdata/
+apps/Maeve/Maeve.xcodeproj/project.xcworkspace/xcuserdata/
+DerivedData/
+*.xcuserstate
+.DS_Store
+server/.maeve-dev/
+dist/
+.maeve-dev/
+.venv/
+__pycache__/
+# screenshots of the owner's own data: kept local, not published
+docs/screenshots/
+docs/design/*.png
+# keys, certificates and local data never belong in the repo
+*.pem
+*.p8
+*.p12
+*.key
+*.mobileprovision
+*.db
+*.sqlite
+*.log

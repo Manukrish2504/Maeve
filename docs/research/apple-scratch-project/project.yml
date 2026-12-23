@@ -1,0 +1,85 @@
+name: Maeve
+options:
+  bundleIdPrefix: ai.maeve
+  deploymentTarget:
+    iOS: "26.0"
+    macOS: "26.0"
+  createIntermediateGroups: true
+  generateEmptyDirectories: true
+settings:
+  base:
+    SWIFT_VERSION: "6.0"                      # Swift 6 language mode (strict concurrency is implied)
+    SWIFT_STRICT_CONCURRENCY: complete
+    SWIFT_DEFAULT_ACTOR_ISOLATION: MainActor  # Xcode 26 template default: everything is @MainActor unless marked nonisolated
+    SWIFT_APPROACHABLE_CONCURRENCY: YES
+    SWIFT_UPCOMING_FEATURE_MEMBER_IMPORT_VISIBILITY: YES
+    MARKETING_VERSION: "0.1.0"
+    CURRENT_PROJECT_VERSION: "1"
+    CODE_SIGN_STYLE: Automatic
+    DEVELOPMENT_TEAM: ""                      # set your team id here (or pass DEVELOPMENT_TEAM=XXXXXXXXXX to xcodebuild) to run on a real iPhone
+    ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+    ASSETCATALOG_COMPILER_GLOBAL_ACCENT_COLOR_NAME: AccentColor
+    ENABLE_PREVIEWS: YES
+    SWIFT_EMIT_LOC_STRINGS: YES
+    GENERATE_INFOPLIST_FILE: NO               # XcodeGen writes the Info.plist from the `info:` block below
+targetTemplates:
+  MaeveApp:
+    type: application
+    sources:
+      - path: Sources                         # one shared SwiftUI source tree for both targets
+      - path: Resources/Assets.xcassets
+      - path: Resources/Mascot                # idle.mov, thinking.mov, ... (HEVC with alpha); optional until the pipeline produces them
+        optional: true
+    settings:
+      base:
+        PRODUCT_NAME: Maeve                   # both targets build Maeve.app
+targets:
+  Maeve-macOS:
+    templates: [MaeveApp]
+    platform: macOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.maeve.mac
+        ENABLE_APP_SANDBOX: NO                # must read ~/Maeve/config.json and launch bun/Chromium: sandbox off
+        ENABLE_HARDENED_RUNTIME: NO           # turn on (plus the entitlements below) only when you notarize
+        COMBINE_HIDPI_IMAGES: YES
+    info:
+      path: Resources/Info-macOS.plist
+      properties:
+        LSMinimumSystemVersion: $(MACOSX_DEPLOYMENT_TARGET)
+        NSPrincipalClass: NSApplication
+        NSHumanReadableCopyright: ""
+        NSMicrophoneUsageDescription: Maeve listens only while you hold the mic button.
+        NSSpeechRecognitionUsageDescription: Maeve turns what you say into text for the message box.
+        NSLocalNetworkUsageDescription: Maeve talks to Maeve Core on your Mac over the local network.
+        NSBonjourServices: [_maeve._tcp]
+        NSAppleEventsUsageDescription: Maeve automates Mail, Calendar, Reminders, Contacts and Notes for you.
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true
+    entitlements:
+      path: Resources/Maeve-macOS.entitlements
+      properties:
+        com.apple.security.app-sandbox: false
+        com.apple.security.device.audio-input: true
+        com.apple.security.automation.apple-events: true
+  Maeve-iOS:
+    templates: [MaeveApp]
+    platform: iOS
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: ai.maeve.ios
+        TARGETED_DEVICE_FAMILY: "1,2"
+        SUPPORTS_MACCATALYST: NO
+    info:
+      path: Resources/Info-iOS.plist
+      properties:
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        UISupportedInterfaceOrientations~ipad: [UIInterfaceOrientationPortrait, UIInterfaceOrientationPortraitUpsideDown, UIInterfaceOrientationLandscapeLeft, UIInterfaceOrientationLandscapeRight]
+        ITSAppUsesNonExemptEncryption: false
+        NSMicrophoneUsageDescription: Maeve listens only while you hold the mic button.
+        NSSpeechRecognitionUsageDescription: Maeve turns what you say into text for the message box.
+        NSLocalNetworkUsageDescription: Maeve finds and talks to Maeve Core on your Mac over your Wi-Fi.
+        NSBonjourServices: [_maeve._tcp]
+        NSAppTransportSecurity:
+          NSAllowsLocalNetworking: true

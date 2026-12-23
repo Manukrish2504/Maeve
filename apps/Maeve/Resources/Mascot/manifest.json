@@ -1,0 +1,12 @@
+{
+  "generated_at": "2026-10-24T13:50:30.085Z",
+  "avatar": "alpaca",
+  "states": {
+    "idle": { "mov": true, "webm": true, "png": false, "loop": true, "duration_s": 4.0 },
+    "thinking": { "mov": true, "webm": true, "png": false, "loop": true, "duration_s": 3.0 },
+    "working": { "mov": false, "webm": false, "png": true, "loop": false, "duration_s": 0 },
+    "needs_you": { "mov": false, "webm": false, "png": true, "loop": false, "duration_s": 0 },
+    "celebrate": { "mov": false, "webm": false, "png": true, "loop": false, "duration_s": 0 }
+  },
+  "alternates": []
+}

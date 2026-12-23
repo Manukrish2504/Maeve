@@ -1,0 +1,1 @@
+var isolationProbe = 0
