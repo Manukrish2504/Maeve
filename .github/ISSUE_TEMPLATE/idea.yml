@@ -1,0 +1,11 @@
+name: Idea
+description: Something Maeve could do
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes: { label: What are you trying to do? }
+    validations: { required: true }
+  - type: textarea
+    id: idea
+    attributes: { label: How could Maeve help? }

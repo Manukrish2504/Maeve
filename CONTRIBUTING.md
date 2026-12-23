@@ -2,13 +2,15 @@
 
 Thanks for wanting to help. Maeve acts on someone's behalf, so changes are held to one rule above all: **nothing may make her do something costly or irreversible without asking.**
 
+## How changes get in
+
+Nobody pushes to this repository directly. Fork it, make your change on a branch, and open a pull request to `main`. The maintainer reviews every pull request and decides what is merged. For anything big, open an issue first. By taking part you agree to the [code of conduct](CODE_OF_CONDUCT.md).
+
 ## Before you open a pull request
 
 ```sh
-cd server
-bunx tsc --noEmit
-bun test test/ src/
-scripts/build-apps.sh all      # from the repository root, if you touched the apps
+(cd server && bunx tsc --noEmit && bun test test/ src/)
+scripts/build-apps.sh all      # if you touched the apps
 ```
 
 All three must pass.

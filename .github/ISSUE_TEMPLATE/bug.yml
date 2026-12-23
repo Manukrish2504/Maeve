@@ -1,0 +1,22 @@
+name: Bug
+description: Something does not work
+labels: [bug]
+body:
+  - type: markdown
+    attributes:
+      value: Issues are public. Remove names, emails, phone numbers and tokens from anything you paste. For a security problem, use **Report a vulnerability** under the Security tab instead.
+  - type: textarea
+    id: what
+    attributes: { label: What happened, and what did you expect? }
+    validations: { required: true }
+  - type: textarea
+    id: steps
+    attributes: { label: Steps to make it happen again }
+    validations: { required: true }
+  - type: input
+    id: versions
+    attributes: { label: Maeve, macOS and iOS versions, placeholder: "Maeve 0.1.0, macOS 27.0" }
+    validations: { required: true }
+  - type: textarea
+    id: log
+    attributes: { label: "Lines from ~/Maeve/logs/maeve.log, if any", render: text }
